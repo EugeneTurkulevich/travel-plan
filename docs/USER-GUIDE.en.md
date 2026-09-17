@@ -125,7 +125,12 @@ opens the normal, main view.
   Google Maps, whatever you have installed — you can pick "always").
   It only shows the place, it does not navigate: for directions use the
   "Maps"/"Waze" links on today's card. On an iPhone the icon does
-  nothing — iOS is deliberately not supported.
+  nothing — iOS is deliberately not supported. When you open the map the
+  card comes up on its own: on the first point of today's card if today
+  falls inside the trip (or of the nearest earlier day that has points,
+  when today has none — a pass-through drive with no overnight, say),
+  otherwise on the route's starting point. A "Share this view" link
+  (section 10) wins over that: it opens exactly the point it carries.
 - **Search 🔍** — the field in the map's top bar: looks up an address
   or place name (via OpenStreetMap) and flies the map there.
 - **☰ Menu** — the app's main menu (see below).
