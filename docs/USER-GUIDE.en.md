@@ -113,6 +113,25 @@ opens the normal, main view.
   precedes it. On a day you leave a multi-night stay for a trip and
   come back to the same base, the trip back is counted too. Today's
   card also carries the "Maps"/"Waze" links.
+- **Route timeline** (the strip along the bottom of the window,
+  desktop only) — the whole trip on one horizontal scale where distance
+  along the strip *is* mileage: a long transit leg takes up a lot of
+  room, several points in one city sit tightly together. At the bottom
+  runs a "distance covered so far" bar (computed from the trip's
+  schedule; with no schedule for today it turns striped — that is an
+  estimate from the last day actually lived through, not a fact).
+  Above it, country colors — the same ones as on the country badges and
+  the markers. Higher up: date marks, overnight stays (🛏) and stops,
+  and, when "Car expenses" is connected, the fuel, parking and toll
+  events at the spot on the route where they happened. Clicking any
+  point on the timeline does exactly what clicking it in the day list
+  does: the map flies there, the place card opens, the list scrolls to
+  its day. The button on the left switches two modes: compact (icons
+  only, the name appears as a tooltip) and full (a taller strip with
+  the names spelled out). Your choice is remembered. The caption on the
+  right is the route's length; when the trip's last point is a side
+  trip back to the same base, a second number — "with side trips" —
+  stands next to it (that one matches the sidebar's "Total").
 - **Place card** (left panel, the "info panel") — opens when you click
   a point on the map or in the sidebar: name, description, photo,
   rating, discussion, timing and content editors. The photo is a
