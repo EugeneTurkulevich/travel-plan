@@ -123,7 +123,13 @@ opens the normal, main view.
   Above it, country colors — the same ones as on the country badges and
   the markers. Higher up: date marks, overnight stays (🛏) and stops,
   and, when "Car expenses" is connected, the fuel, parking and toll
-  events at the spot on the route where they happened. Clicking any
+  events at the spot on the route where they happened. An event is placed
+  by its own date, not merely by the nearest point of the road: otherwise,
+  on a stretch the route covers twice (driving home the same way), the
+  first day's fuel stop would land in the last day. If you drove a
+  different road that day, the mark is dimmed and the tooltip says how
+  many kilometres off it was — its day is right, its place on the strip
+  is approximate. Clicking any
   point on the timeline does exactly what clicking it in the day list
   does: the map flies there, the place card opens, the list scrolls to
   its day. The button on the left switches two modes: compact (icons
