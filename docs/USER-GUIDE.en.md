@@ -131,6 +131,9 @@ opens the normal, main view.
   when today has none — a pass-through drive with no overnight, say),
   otherwise on the route's starting point. A "Share this view" link
   (section 10) wins over that: it opens exactly the point it carries.
+  Along with the card the map flies to that day's drive — the view holds
+  every point of the day plus the place the day starts from (last night's
+  stay); on a day with no driving it simply frames the stay itself.
 - **Search 🔍** — the field in the map's top bar: looks up an address
   or place name (via OpenStreetMap) and flies the map there.
 - **☰ Menu** — the app's main menu (see below).
