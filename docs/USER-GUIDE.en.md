@@ -126,10 +126,12 @@ opens the normal, main view.
   It only shows the place, it does not navigate: for directions use the
   "Maps"/"Waze" links on today's card. On an iPhone the icon does
   nothing — iOS is deliberately not supported. When you open the map the
-  card comes up on its own: on the first point of today's card if today
-  falls inside the trip (or of the nearest earlier day that has points,
-  when today has none — a pass-through drive with no overnight, say),
-  otherwise on the route's starting point. A "Share this view" link
+  card comes up on its own: if today falls inside the trip, on the stay
+  the day begins from — where you woke up, i.e. last night's stay — and
+  on the trip's first day, on the route's starting point; if today falls
+  outside the trip, on the starting point too. The day list stays on
+  today's card even when the highlighted row belongs to yesterday, and
+  yesterday's card is not expanded. A "Share this view" link
   (section 10) wins over that: it opens exactly the point it carries.
   Along with the card the map flies to that day's drive — the view holds
   every point of the day plus the place the day starts from (last night's
@@ -730,6 +732,12 @@ The browser's address bar updates itself as you select a point, open
 the detail map, or flip through days — there's no separate "share"
 button, just copy the link from the address bar at the moment you want,
 and whoever opens it lands on exactly the same view.
+
+One exception: the point the map picks BY ITSELF when it opens (the stay
+the day begins from, section 3) is not written into the link — it carries
+the map view alone. That is deliberate: otherwise a reload would restore
+yesterday's point instead of working out "today" afresh. As soon as you
+pick any point yourself, it shows up in the link.
 
 ### App updates
 
