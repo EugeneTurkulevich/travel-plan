@@ -175,22 +175,31 @@ opens the normal, main view.
   phone sends your location to the other members by itself: that is what
   the "distance covered" bar at the bottom is computed from once you are
   no longer exactly on schedule. The menu row shows its current state
-  ("sent 3 min ago", "geolocation is blocked in the browser", "could not
+  ("sent 3 min ago · moving", "geolocation is blocked in the browser", "could not
   determine the position"), and its tooltip answers the important
   question: whether that position counts at all. It counts when it is
   within 25 kilometres of that day's road — a generous margin, because
   you drive your own road, not the one the router drew automatically.
   Tapping the row sends the position right away instead of waiting for
-  the next round. The only barrier is the browser's location permission:
+  the next round. While you drive, the phone sends its position every 3
+  minutes; while parked, every 15, so the battery isn't spent for
+  nothing. "Moving" means at least 5 km/h between the last two fixes,
+  corrected for GPS accuracy so that jittering coordinates don't read as
+  driving. The only barrier is the browser's location permission:
   without it everything works as before, just from the schedule.
 - **The group's marker on the map** — the same position that feeds the
   bar at the bottom is now visible on the map itself: several circles
   around a common centre at "where we are now". **Every** member of the
   map sees it. The marker is **anonymous**, and deliberately so: it
   answers "where are we", not "who is being tracked" — whose position it
-  is, is shown nowhere. It shows the same position the bar counts: the
-  freshest one that passed the 25-kilometre check against that day's
-  road. Fresh (under 10 minutes) — bright; older — dimmed; older than 30
+  is, is shown nowhere. It shows the same position the bar counts.
+  Among those that passed the 25-kilometre check against that day's
+  road, **moving** ones win: a phone lying at home on the route does not
+  override the ones on the road. If several phones are moving and are
+  close together (under 5 km), that is the most reliable case, and the
+  freshest of them is used; if nobody is moving, simply the freshest.
+  The bar's tooltip at the bottom says what the number rests on: "N
+  moving together nearby", "moving", or "stationary". Fresh (under 10 minutes) — bright; older — dimmed; older than 30
   minutes — it disappears. For the exact age, look at the "📍 Live
   position" row in the ☰ menu — it is deliberately not on the map, so
   that the marker never swallows a tap meant for the route point it
@@ -483,18 +492,25 @@ point yet, it shows the point itself and its surroundings right away.
 ☰ → **"👥 Members…"** shows two toggles (only the map owner can change
 them):
 
-- **"Let everyone edit the route"** — off by default. While it's off,
-  only the owner can change the route itself (add/reorder/delete
-  points, edit timing). **Marks and alternative points stay open to
+- **"Allow all members to edit the route"** — off by default. While
+  it's off, only the owner, plus anyone the owner granted the right
+  individually (✎ below), can change the route itself
+  (add/reorder/delete points, edit timing). **Marks and alternative points stay open to
   every member regardless of this toggle** — commenting, rating, and
   proposing route candidates is something anyone who joined the map can
   do.
 - **"Allow joining by ID"** — on by default; turning it off closes the
   door to new members joining by ID (existing members are unaffected).
 
-The same screen lists members, tagging one **"👑 owner"**, with a
-**"🚫 Ban"** button next to each of the others (owner only) — a banned
-member loses access to the map entirely; **"↩ Unban"** restores it.
+The same screen lists members, tagging one **"👑 owner"**. Next to
+every other member there is a **✎**: the right to edit the route for
+that one person, without opening it to everyone. A green ✎ means they
+have it. Only the owner can switch it; everyone else sees the state.
+While the shared "all members" toggle is on, every ✎ is green and
+inactive: everyone already has the right. Next to it is a **"🚫 Ban"**
+button (owner only): a banned member loses access to the map entirely,
+and their individual edit right with it; **"↩ Unban"** restores
+access, but not the right — it has to be granted again.
 
 ### Marks and discussion 💬
 
