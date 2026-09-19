@@ -182,9 +182,11 @@ opens the normal, main view.
   answers "where are we", not "who is being tracked" — whose position it
   is, is shown nowhere. It shows the same position the bar counts: the
   freshest one that passed the 25-kilometre check against that day's
-  road. Fresh (under 10 minutes) — bright; older — dimmed, with the exact
-  age on hover or tap in the centre; older than 30 minutes — it
-  disappears. That last part matters: a position is only refreshed while
+  road. Fresh (under 10 minutes) — bright; older — dimmed; older than 30
+  minutes — it disappears. For the exact age, look at the "📍 Live
+  position" row in the ☰ menu — it is deliberately not on the map, so
+  that the marker never swallows a tap meant for the route point it
+  usually sits on. That last part matters: a position is only refreshed while
   someone keeps the map open, so a vanished marker means an honest "we no
   longer know", not "everyone stopped".
 - **☰ Menu** — the app's main menu (see below).
