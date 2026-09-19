@@ -161,6 +161,14 @@ opens the normal, main view.
   Along with the card the map flies to that day's drive — the view holds
   every point of the day plus the place the day starts from (last night's
   stay); on a day with no driving it simply frames the stay itself.
+  **If you have already arrived** — today had a drive, and your live
+  position is already within 5 kilometres of where the day ends — the map
+  opens on **tomorrow** instead of today: once you are at the hotel, what
+  is useful is what lies ahead, not behind. On a day with no driving the
+  rule does not apply: there you are "at the finish" all day long, and it
+  would hide the plan for the city you are walking around today. No live
+  position, a stale one, or today being the last day of the route — and
+  everything stays as described above.
 - **Search 🔍** — the field in the map's top bar: looks up an address
   or place name (via OpenStreetMap) and flies the map there.
 - **📍 Live position** (a row in the ☰ menu) — a map opened on your
