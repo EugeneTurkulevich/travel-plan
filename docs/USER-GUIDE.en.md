@@ -163,6 +163,18 @@ opens the normal, main view.
   stay); on a day with no driving it simply frames the stay itself.
 - **Search 🔍** — the field in the map's top bar: looks up an address
   or place name (via OpenStreetMap) and flies the map there.
+- **📍 Live position** (a row in the ☰ menu) — a map opened on your
+  phone sends your location to the other members by itself: that is what
+  the "distance covered" bar at the bottom is computed from once you are
+  no longer exactly on schedule. The menu row shows its current state
+  ("sent 3 min ago", "geolocation is blocked in the browser", "could not
+  determine the position"), and its tooltip answers the important
+  question: whether that position counts at all. It counts when it is
+  within 25 kilometres of that day's road — a generous margin, because
+  you drive your own road, not the one the router drew automatically.
+  Tapping the row sends the position right away instead of waiting for
+  the next round. The only barrier is the browser's location permission:
+  without it everything works as before, just from the schedule.
 - **☰ Menu** — the app's main menu (see below).
 - **🏠** — "My maps" (the list, and creating new ones).
 - **🔗 Link** — mode for connecting two points with a dashed line
