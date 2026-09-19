@@ -175,6 +175,18 @@ opens the normal, main view.
   Tapping the row sends the position right away instead of waiting for
   the next round. The only barrier is the browser's location permission:
   without it everything works as before, just from the schedule.
+- **The group's marker on the map** — the same position that feeds the
+  bar at the bottom is now visible on the map itself: several circles
+  around a common centre at "where we are now". **Every** member of the
+  map sees it. The marker is **anonymous**, and deliberately so: it
+  answers "where are we", not "who is being tracked" — whose position it
+  is, is shown nowhere. It shows the same position the bar counts: the
+  freshest one that passed the 25-kilometre check against that day's
+  road. Fresh (under 10 minutes) — bright; older — dimmed, with the exact
+  age on hover or tap in the centre; older than 30 minutes — it
+  disappears. That last part matters: a position is only refreshed while
+  someone keeps the map open, so a vanished marker means an honest "we no
+  longer know", not "everyone stopped".
 - **☰ Menu** — the app's main menu (see below).
 - **🏠** — "My maps" (the list, and creating new ones).
 - **🔗 Link** — mode for connecting two points with a dashed line
