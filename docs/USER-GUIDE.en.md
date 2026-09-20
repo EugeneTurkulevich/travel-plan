@@ -242,9 +242,17 @@ are open and the rest are collapsed.
 - **Layers** — everything that only changes what's drawn on the map:
   the **"Resolved marks"**, **"Alternatives"**, and **"Point links"**
   toggles (checked = shown; the menu stays open, so you can flip
-  several in a row), **"👻 Ghost map…"**, the **"🚗 Car expenses"**
-  layer (if it's enabled for you), and **"🗺 Map tiles"** — the street
-  base layer (Esri / OpenStreetMap).
+  several in a row). Since 20.09 all three are **off by default** — the
+  map opens clean, while anyone who turned them on earlier keeps their
+  choice. Then **"👻 Ghost map…"**, the **"🚗 Car expenses"** layer (if
+  it's enabled for you), and **"🗺 Map tiles"** — the street base layer,
+  OpenStreetMap by default, switchable to Esri (Latin labels).
+
+  **On a phone the menu is shorter, deliberately.** The whole "This map"
+  group (name, members, trip rules, route alternatives), the car layer's
+  "snap the road to the points" action, and the "rating" and "links"
+  buttons next to the menu are hidden: they are editing surfaces, and
+  editing does not exist on mobile anyway.
 - **Data** — one-off actions: **"📅 Import bookings"**, **"🌦 Refresh
   weather"**, **"🔄 Rebuild legs"** (recompute distances and time from
   scratch), **"🔀 Rebuild section…"**, **"💾 Export map (JSON)…"**,
@@ -434,6 +442,17 @@ to open two menu items:
   its own road-variant choice. Drag the hint to fine-tune its position,
   or remove it from its popup (**"🗑 Remove"**) to merge the sub-legs
   back into one.
+
+  The app also drops such hints **by itself**, from the live position:
+  when you drive more than a kilometre away from the drawn line, it
+  marks where you actually went, and the line straightens onto the real
+  road — together with the day's distance and timing. An automatic hint
+  is drawn dimmed and cannot be dragged: it is a trace, not an
+  invitation. Its popup says so and lets you remove that one hint, or
+  every automatic hint of that day, in one tap. They are only written
+  from devices that already have the right to edit the route, only on
+  the leg you are driving right now, and never on a leg where someone
+  deliberately picked a road variant.
 - **🛣 Road variants** — opens a list of OSRM's alternative roads for
   that leg (no tolls, faster, a different direction, and so on). Click
   a candidate to lock it in; the **"↩ Default (OSRM)"** button resets
@@ -685,7 +704,10 @@ them). Google Maps caps intermediate stops at 9 — a yellow note under
 the buttons warns you when there are more.
 
 On mobile, on a day with planned driving the map greets you with a
-"Driving today" popup (automatically once per day per browser tab). It
+"Driving today" popup (automatically once per day per browser tab).
+Once the live position shows you have reached the day's finish, it
+**stops opening by itself** — and the 🚗 button then shows **tomorrow's**
+day instead, labelled as such. It
 shows today's schedule, and every point of the day has two buttons,
 **"🗺 Google"** / **"🚗 Waze"**, that navigate straight to that point
 from wherever you are. If the day ends at a parking pin, there's an extra
