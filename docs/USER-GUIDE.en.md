@@ -441,7 +441,10 @@ to open two menu items:
   here." It splits that leg into two independent sub-legs, each with
   its own road-variant choice. Drag the hint to fine-tune its position,
   or remove it from its popup (**"🗑 Remove"**) to merge the sub-legs
-  back into one.
+  back into one. A hint's place in the order follows the **drawn road**,
+  not the straight line between the points: on a mountain road, or on a
+  leg that doubles back, the order could otherwise come out wrong and the
+  line would jump between hints, drawing the same stretch twice.
 
   The app also drops such hints **by itself**, from the live position:
   when you drive more than a kilometre away from the drawn line, it
