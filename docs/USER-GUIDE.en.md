@@ -262,6 +262,11 @@ are open and the rest are collapsed.
   also get **"⚙️ Administration…"** here). This group isn't shown on a
   phone: agents are connected from a computer.
 - At the bottom of the menu — **"🚪 Log out"** and the version number.
+  That is the version of the code **currently running** in the tab. If
+  the server already has a newer one, it is shown next to it with an
+  arrow: `current → new`. The arrow means an update is on its way and
+  will apply itself; if it fails to land twice, the app drops its cache
+  and reloads the hard way.
 
 ### On mobile
 
