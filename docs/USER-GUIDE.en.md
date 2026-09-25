@@ -488,7 +488,18 @@ point yet, it shows the point itself and its surroundings right away.
 - **🛏 Overnight place** / **🅿️ Parking place** — right-click on the
   detail map to drop a hotel or parking pin for a specific date.
   Placing an overnight pin automatically moves the actual route point
-  (the coordinate used to compute distances) onto it. The **"🔗 Anchor
+  (the coordinate used to compute distances) onto it. **A multi-night
+  stay** (say, 2 nights in one village but in different hotels): its
+  detail map shows the overnight and parking pins for **all nights**
+  — each row in the places list carries its date ("24.09," "25.09"),
+  and the marker tooltip says "night N." Right-click → "🛏 Overnight
+  place" / "🅿️ Parking place" first asks **"Which night?"** (the
+  night of the highlighted row by default, otherwise the first). Only
+  night 1 moves the route point: the second night's hotel does not
+  move it. The same goes for booking import — the point follows the
+  first night. Two hotels on the same night can't be expressed (an
+  overnight is one per date); put the second place down as a 📌 extra
+  point. The **"🔗 Anchor
   … here"** button in the pin's popup (the ellipsis is the point's name)
   does the same thing manually at any time — handy if the main point ever got dragged somewhere else
   while editing. It moves the point whose detail map is currently open
