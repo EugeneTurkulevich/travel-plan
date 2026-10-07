@@ -574,6 +574,27 @@ segment from 1 to 5 and every point outside that range dims on the map
 interest aren't touched by this filter). It resets on page reload —
 this is a tool for the current look at the map, not a saved setting.
 
+### Wishes 🎁
+
+A wish is a checklist item for things you want to do on the trip that
+aren't route points: drop by a specific shop in Greece, bring a
+souvenir for a friend from Romania, bring three souvenirs from
+different countries. Open it from ☰ → "This map" → **"🎁 Wishes"**
+(the count of open wishes is shown there).
+
+Each wish has a title, an optional note and an **area**: a country, a
+radius around a point on the map ("≈ N km"), or "anywhere". If you
+need several, set the number ("2/3"); the **"Different countries"**
+option prevents counting the same country twice. A wish tied to a
+country or area the route doesn't enter is tagged **"off route"**.
+
+Under a wish are **candidate places**: spots where it can be done (add
+one with **+ 📍** — tap the map where the place is and name it — or
+let the AI agent add them). Tapping a candidate takes the map there.
+The **"done"** checkbox is available to every map member and records
+who ticked it and when. Only the wish's author or the map owner can
+edit ✎ or delete × it. Completed wishes dim and sink to the bottom.
+
 ### Alternative points 🧭
 
 Right-click on the map → **"🧭 Alternative point"** sets up a
