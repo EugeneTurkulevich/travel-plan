@@ -595,14 +595,21 @@ The **"done"** checkbox is available to every map member and records
 who ticked it and when. Only the wish's author or the map owner can
 edit ✎ or delete × it. Completed wishes dim and sink to the bottom.
 
+If a candidate lies **beyond the radius** of the area or **in another
+country** than the wish says, the form shows a yellow warning before you
+save — both when you edit the wish and when you add a place on the map.
+It is only a hint: you can still save. When the country of a place can't
+be determined (a point at sea, for example), there is no warning.
+
 **On the map.** ☰ → "Layers" → **"🎁 Wishes"** (off by default) shows
 wishes right on the map: an "≈ N km" area as a dashed circle, every
 candidate place as a 🎁 marker (open ones brighter, completed ones
 semi-transparent). Wishes tied to a country or "anywhere" draw only their
 candidates. Tapping a marker opens a card with **"✓ Done"** and an "Open
-list" button. The 🎁 marker sits under the route markers, so a candidate
-that nearly coincides with a route point only shows at a closer zoom — you
-can always find it in the list. The same markers also appear on a point's
+list" button. The 🎁 marker sits under the route markers. When a candidate
+is right on a route point, the 🎁 peeks out below and to the right of it,
+and clicking the point works as usual. A candidate slightly off the point
+only shows at a closer zoom — you can always find it in the list. The same markers also appear on a point's
 detail map when the layer is on.
 
 **By day.** At the top of the list is a **"All / Day N · date"** picker: it
