@@ -71,20 +71,21 @@ Usage:
     python3 scripts/check_no_data.py --require-data   # для гейта гілки
 
 Код виходу: 0 — чисто, 1 — є знахідки, 2 — з --require-data: даних не
-знайдено, тож назви, категорії й дати не звірено (у worktree сусіднього
-../travel-data немає, і без прапорця гейт був би зеленим, не перевіривши).
+знайдено або вони порожні, тож назви, категорії чи дати не звірено
+(без прапорця гейт був би зеленим, не перевіривши).
 """
 import argparse
 import ast
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from trip_ctx import resolve_data_root, list_trips, TripContextError  # noqa: E402
+from trip_ctx import LOCAL_CONF, resolve_data_root, list_trips, TripContextError  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -494,6 +495,30 @@ def check_tokens(rel_path, text, tokens, category, why_fn):
 
 # ── основний прогін ──────────────────────────────────────────────────────────
 
+def find_data_root():
+    """Корінь даних звичайним резолвом, а в linked worktree — так, як його
+    бачить ОСНОВНИЙ чекаут: .travel-local.json гітигнорений, а сусіднього
+    ../travel-data поруч із worktree немає, тож сам worktree даних не знайде."""
+    try:
+        return resolve_data_root()
+    except TripContextError:
+        if os.environ.get("TRAVEL_DATA") or LOCAL_CONF.exists():
+            raise  # шлях задано явно й він хибний — не підміняємо його мовчки
+        try:
+            common = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                capture_output=True, text=True, check=True,
+            ).stdout.strip()
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            common = ""
+        main_root = Path(common).parent if common else REPO_ROOT
+        if main_root == REPO_ROOT:
+            raise
+        conf = main_root / LOCAL_CONF.name
+        configured = json.loads(conf.read_text(encoding="utf-8")).get("data_root") if conf.exists() else None
+        return resolve_data_root(explicit=configured or str(main_root.parent / "travel-data"))
+
+
 def run():
     findings = []
     skipped = []
@@ -503,7 +528,7 @@ def run():
 
     data_root = None
     try:
-        data_root = resolve_data_root()
+        data_root = find_data_root()
     except TripContextError as e:
         skipped.append("географічні назви · категорії POI · дати поїздки — "
                         f"немає кореня даних ({e}). У чужому клоні без "
@@ -514,6 +539,13 @@ def run():
         geo_names = harvest_geo_names(data_root)
         poi_tokens = harvest_poi_categories(data_root)
         trip_dates = harvest_trip_dates(data_root)
+        # Корінь є, але порожній чи не той — звіряти нема з чим, і «чисто»
+        # було б неправдою. Це такий самий пропуск, як і відсутній корінь.
+        for label, found in (("географічні назви", geo_names),
+                             ("категорії POI", poi_tokens),
+                             ("дати поїздки", trip_dates)):
+            if not found:
+                skipped.append(f"{label} — у корені даних нічого не знайдено, звіряти нема з чим")
 
     for rel_path in files:
         why_excl = is_excluded(rel_path)
