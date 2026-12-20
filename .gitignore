@@ -28,3 +28,12 @@ __pycache__/
 examples/**/.DS_Store
 examples/**/__pycache__/
 examples/**/.env
+
+# harness: черги проєкту — стан сесії однієї машини, не історія
+.specify/queue/warden.lock
+.specify/queue/warden.lock.*
+.specify/queue/warden.released
+.specify/queue/deploy-after-wave
+.specify/queue/heartbeat/
+.specify/queue/progress/*-msg.txt
+.specify/queue/progress/*.log

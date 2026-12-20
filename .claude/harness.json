@@ -1,0 +1,16 @@
+{
+  "project": "travel-plan",
+  "main_branch": "main",
+  "harness": { "verified": "0.28.2" },
+  "managers": { "map-server": "../map-server" },
+  "commands": {
+    "test-all": { "run": "python3 -m py_compile scripts/*.py", "cost": "cpu:1", "timeout_min": 5, "wait_min": 30 },
+    "check-public": { "run": "python3 scripts/check_no_data.py", "cost": "cpu:1", "timeout_min": 5, "wait_min": 30 }
+  },
+  "guard": [],
+  "gate": {
+    "rules": [{ "when": "any", "run": "test-all" }],
+    "full": "test-all"
+  },
+  "junior": { "prologue": ["CLAUDE.md"], "gate": "test-all", "model": "sonnet", "no_push": true }
+}
