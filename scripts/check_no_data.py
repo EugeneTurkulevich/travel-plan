@@ -68,8 +68,11 @@ ls-files — це й є доказ, що вони не потраплять у �
 Usage:
     python3 scripts/check_no_data.py           # звіт людині + код виходу
     python3 scripts/check_no_data.py --json     # JSON-звіт у stdout
+    python3 scripts/check_no_data.py --require-data   # для гейта гілки
 
-Код виходу: 0 — чисто, 1 — є знахідки.
+Код виходу: 0 — чисто, 1 — є знахідки, 2 — з --require-data: даних не
+знайдено, тож назви, категорії й дати не звірено (у worktree сусіднього
+../travel-data немає, і без прапорця гейт був би зеленим, не перевіривши).
 """
 import argparse
 import ast
@@ -588,6 +591,8 @@ def print_report(findings, skipped, excluded_report, n_files, exempted):
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", action="store_true", help="тільки JSON-звіт у stdout")
+    ap.add_argument("--require-data", action="store_true",
+                    help="пропущена звірка з даними — помилка (код 2), а не попередження")
     args = ap.parse_args(argv[1:])
 
     findings, skipped, excluded_report, n_files, exempted = run()
@@ -601,12 +606,17 @@ def main(argv):
                                  for f, w in exempted],
             "skipped_checks": skipped,
             "findings": findings,
-            "ok": not findings,
+            "ok": not findings and not (args.require_data and skipped),
         }, ensure_ascii=False, indent=1))
     else:
         print_report(findings, skipped, excluded_report, n_files, exempted)
 
-    return 1 if findings else 0
+    if findings:
+        return 1
+    if args.require_data and skipped:
+        print("❗ --require-data: звірку з даними пропущено — гейт НЕ пройдено", file=sys.stderr)
+        return 2
+    return 0
 
 
 if __name__ == "__main__":

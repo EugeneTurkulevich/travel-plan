@@ -242,7 +242,7 @@ are open and the rest are collapsed.
 - **Layers** — everything that only changes what's drawn on the map:
   the **"Resolved marks"**, **"Alternatives"**, and **"Point links"**
   toggles (checked = shown; the menu stays open, so you can flip
-  several in a row). Since 20.09 all three are **off by default** — the
+  several in a row). All three are **off by default** — the
   map opens clean, while anyone who turned them on earlier keeps their
   choice. Then **"👻 Ghost map…"**, the **"🚗 Car expenses"** layer (if
   it's enabled for you), and **"🗺 Map tiles"** — the street base layer,
@@ -491,7 +491,7 @@ point yet, it shows the point itself and its surroundings right away.
   (the coordinate used to compute distances) onto it. **A multi-night
   stay** (say, 2 nights in one village but in different hotels): its
   detail map shows the overnight and parking pins for **all nights**
-  — each row in the places list carries its date ("24.09," "25.09"),
+  — each row in the places list carries its date ("DD.MM"),
   and the marker tooltip says "night N." Right-click → "🛏 Overnight
   place" / "🅿️ Parking place" first asks **"Which night?"** (the
   night of the highlighted row by default, otherwise the first). Only

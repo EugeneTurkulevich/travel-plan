@@ -4,8 +4,8 @@
   "harness": { "verified": "0.28.2" },
   "managers": { "map-server": "../map-server" },
   "commands": {
-    "test-all": { "run": "python3 -m py_compile scripts/*.py", "cost": "cpu:1", "timeout_min": 5, "wait_min": 30 },
-    "check-public": { "run": "python3 scripts/check_no_data.py", "cost": "cpu:1", "timeout_min": 5, "wait_min": 30 }
+    "test-all": { "run": "python3 -m py_compile scripts/*.py && TRAVEL_DATA=\"${TRAVEL_DATA:-$(cd \"$(git rev-parse --git-common-dir)/../..\" && pwd)/travel-data}\" python3 scripts/check_no_data.py --require-data", "cost": "cpu:1", "timeout_min": 5, "wait_min": 30 },
+    "check-public": { "run": "TRAVEL_DATA=\"${TRAVEL_DATA:-$(cd \"$(git rev-parse --git-common-dir)/../..\" && pwd)/travel-data}\" python3 scripts/check_no_data.py --require-data", "cost": "cpu:1", "timeout_min": 5, "wait_min": 30 }
   },
   "guard": [],
   "gate": {

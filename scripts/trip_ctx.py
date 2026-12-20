@@ -24,7 +24,7 @@ Path("places/…") чи будь-який інший здогад про роз�
 
     from trip_ctx import context
     ctx = context()                 # розбирає sys.argv сам
-    ctx.banner()                    # ▶ 2026-09-balkans (map zb87h…)
+    ctx.banner()                    # ▶ <id> (map …)
     cards = ctx.places_dir
     route = ctx.read_json(ctx.route_json)
 """
